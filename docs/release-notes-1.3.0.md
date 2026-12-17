@@ -16,4 +16,4 @@
 - Android：`versionName=1.3.0`、`versionCode=10300`
 - macOS：`CFBundleShortVersionString=1.3.0`、`CFBundleVersion=10300`
 
-修改来源与详细内容见 `MODIFICATIONS.md`。
+修改来源与详细内容见 [README.md](../README.md)。
