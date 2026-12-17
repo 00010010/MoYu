@@ -11,8 +11,8 @@ SDK_ROOT="${ANDROID_BUILD:-$HOME/android-build}"
 JAVA_HOME="$SDK_ROOT/jdk/Contents/Home"
 BT="$SDK_ROOT/bt/android-14"
 AJ="$SDK_ROOT/plat/android-34/android.jar"
-VERSION_NAME="1.2.9"
-VERSION_CODE=9
+VERSION_NAME="1.3.0"
+VERSION_CODE=10300
 export PATH="$JAVA_HOME/bin:$PATH"
 cd "$ROOT/android"
 

@@ -5,8 +5,8 @@
 # touch controls injected into the staged stylesheet for large coarse-pointer screens.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION="1.2.9"
-VERSION_CODE=9
+VERSION="1.3.0"
+VERSION_CODE=10300
 PACKAGE="com.bichi.koipond.tablet"
 STAGE="$ROOT/build/android-tablet"
 OUT="$ROOT/dist/MoYu-$VERSION-Tablet.apk"

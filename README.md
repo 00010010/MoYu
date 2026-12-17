@@ -138,7 +138,7 @@ gh auth login              # 首次使用时登录
 ./scripts/build-macos.sh
 ```
 
-生成 `dist/MoYu.app` 和可拖拽安装的 `dist/MoYu-<版本>-macOS-arm64.dmg`（当前 1.2.9），支持 macOS 12 及以上的 Apple 芯片机型。应用为临时（ad-hoc）签名，首次打开时需右键 →「打开」。
+生成 `dist/MoYu.app` 和可拖拽安装的 `dist/MoYu-<版本>-macOS-arm64.dmg`（当前 1.3.0），支持 macOS 12 及以上的 Apple 芯片机型。应用为临时（ad-hoc）签名，首次打开时需右键 →「打开」。
 
 双击打开后，池塘即铺满每块屏幕的桌面背景层——位于系统壁纸上、桌面图标下，不影响正常使用桌面；多显示器与空间切换均支持。
 
@@ -164,7 +164,7 @@ gh auth login              # 首次使用时登录
 ./scripts/build-windows.sh
 ```
 
-生成 `dist/MoYu-Windows-<版本>.zip` 与独立安装器 `dist/MoYu-<版本>.exe`（当前 1.2.9）。应用本体需要 .NET SDK 8 或更高版本构建（可在 macOS / Linux 上构建），程序基于 .NET Framework 4.8 与 WebView2（Edge 内核），二者都是 Windows 10 / 11 自带，用户无需另外安装任何东西；若 Windows 10 缺少 WebView2，程序会提示并打开下载页。
+生成 `dist/MoYu-Windows-<版本>.zip` 与独立安装器 `dist/MoYu-<版本>.exe`（当前 1.3.0）。应用本体需要 .NET SDK 8 或更高版本构建（可在 macOS / Linux 上构建），程序基于 .NET Framework 4.8 与 WebView2（Edge 内核），二者都是 Windows 10 / 11 自带，用户无需另外安装任何东西；若 Windows 10 缺少 WebView2，程序会提示并打开下载页。
 
 Windows 壁纸加载专用的 `3440×1440` 宽图。原图中央的完整池塘保持原尺寸，左右各增加 440 像素边缘镜像，正好覆盖 3440×1440 带鱼屏；普通 16:9、4K 和多屏窗口仍会从宽图中央取原构图，不会因为新增宽图改变原本位置。宽图的右侧水量、岸边和出水石头不靠手工重描：`POND_WIDE_MAPS` 会把原水域及石头多边形围绕中央画布镜像两次，鱼、鱼食、涟漪和天气遮罩都使用这三个区域的并集。
 
@@ -200,7 +200,7 @@ Windows 壁纸加载专用的 `3440×1440` 宽图。原图中央的完整池塘�
 ./scripts/build-android-tablet.sh
 ```
 
-产物为 `dist/MoYu-1.2.9-Tablet.apk`。脚本在本机缺少 `~/android-build` 时使用仓库 `.build-tools/android` 下的 Windows 工具；发布时会自动作为 `MoYu-1.2.9-Tablet.apk` 上传到 GitHub Release。手机版底图由 `scripts/prepare-mobile.py` 从 4K 原图缩到 2560×1440：静态兜底存无损 PNG，`file://` 页面内嵌 JPEG（质量 90，约 0.5–1 MB/张），APK 合计约 32MB。直接放 4K 会让内嵌脚本涨到 60MB、每张解码位图约 33MiB，低端机容易内存溢出，而且多数手机的纹理上限只有 4096。现有按季加载、显卡纹理上限降采样和静态兜底保持不变。需要 Android 7.0（API 24）及以上。
+产物为 `dist/MoYu-1.3.0-Tablet.apk`。脚本在本机缺少 `~/android-build` 时使用仓库 `.build-tools/android` 下的 Windows 工具；发布时会自动作为 `MoYu-1.3.0-Tablet.apk` 上传到 GitHub Release。手机版底图由 `scripts/prepare-mobile.py` 从 4K 原图缩到 2560×1440：静态兜底存无损 PNG，`file://` 页面内嵌 JPEG（质量 90，约 0.5–1 MB/张），APK 合计约 32MB。直接放 4K 会让内嵌脚本涨到 60MB，每张解码位图约 33MiB，低端机容易内存溢出，而且多数手机的纹理上限只有 4096。现有按季加载、显卡纹理上限降采样和静态兜底保持不变。需要 Android 7.0（API 24）及以上。
 
 这是**手机桌面的动态壁纸**：池塘就在主屏幕（及系统允许时的锁屏）背景里游动，应用图标和小部件浮在水面上。
 
